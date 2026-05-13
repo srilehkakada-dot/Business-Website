@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sri Lehka Architects | Luxury Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --sand-light:#F4E4BC;--sand:#D2B48C;--sand-dark:#8B7355;
+      --cream:#F8F4E8;--charcoal:#2D2D2D;--gold:#D4AF37;
+      --card-w:320px;--card-h:240px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--charcoal);line-height:1.7;overflow-x:hidden;}
+    h1,h2,h3,h4{font-family:'Playfair Display',serif;}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(248,244,232,.97);backdrop-filter:blur(20px);padding:.9rem 0;box-shadow:0 2px 20px rgba(0,0,0,.07);}
+    .nav-container{max-width:1400px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center;}
+    .logo{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;background:linear-gradient(45deg,var(--sand-dark),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;cursor:pointer;}
+    .nav-links{display:flex;list-style:none;gap:2.5rem;}
+    .nav-links a{color:var(--charcoal);text-decoration:none;font-weight:500;font-size:.95rem;transition:color .3s;}
+    .nav-links a:hover{color:var(--sand-dark);}
+    .mobile-menu{display:none;cursor:pointer;font-size:1.5rem;color:var(--sand-dark);}
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .mobile-menu{display:block;}
+      .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:2rem;box-shadow:0 10px 40px rgba(0,0,0,.1);gap:1.5rem;}
+    }
+
+    /* PAGES */
+    .page{display:none;min-height:100vh;}
+    .page.active{display:block;}
+
+    /* HERO */
+    .hero{height:100vh;background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 50%,#8B7355 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(210,180,140,.4) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(244,228,188,.3) 0%,transparent 50%);animation:hs 25s ease-in-out infinite;}
+    @keyframes hs{0%,100%{opacity:.6;transform:scale(1);}50%{opacity:1;transform:scale(1.05);}}
+    .hero-content{text-align:center;z-index:2;max-width:900px;padding:0 2rem;}
+    .hero h1{font-size:clamp(4rem,10vw,9rem);font-weight:900;letter-spacing:-.03em;margin-bottom:1.5rem;background:linear-gradient(45deg,#fff,var(--sand-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .hero p{font-size:1.4rem;color:var(--sand-light);font-weight:300;margin-bottom:3rem;}
+    .cta{display:inline-block;background:var(--sand);color:var(--charcoal);padding:1.4rem 3.5rem;text-decoration:none;font-weight:600;border-radius:50px;transition:all .4s;box-shadow:0 15px 50px rgba(210,180,140,.5);font-size:1.05rem;cursor:pointer;border:none;font-family:'Inter',sans-serif;}
+    .cta:hover{transform:translateY(-6px) scale(1.05);box-shadow:0 25px 70px rgba(210,180,140,.7);background:var(--sand-light);}
+
+    /* STATS */
+    .stats-section{background:linear-gradient(135deg,var(--sand-light),var(--cream));padding:100px 2rem;text-align:center;}
+    .stats-section h2{font-size:clamp(2.5rem,5vw,4rem);margin-bottom:3rem;}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:3rem;max-width:1000px;margin:0 auto;}
+    .stat-number{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:900;color:var(--sand-dark);}
+    .stat-label{font-size:1rem;font-weight:500;}
+
+    /* SERVICES */
+    .services-section{padding:120px 2rem;max-width:1400px;margin:0 auto;}
+    .services-section h2{font-size:clamp(2.5rem,5vw,4.5rem);text-align:center;margin-bottom:5rem;}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:3rem;}
+    .svc-card{background:white;padding:3rem;border-radius:24px;box-shadow:0 20px 80px rgba(0,0,0,.08);text-align:center;transition:transform .4s,box-shadow .4s;}
+    .svc-card:hover{transform:translateY(-12px);box-shadow:0 40px 120px rgba(0,0,0,.15);}
+    .svc-card i{font-size:3.5rem;color:var(--sand);margin-bottom:1.5rem;display:block;}
+    .svc-card h3{margin-bottom:1rem;font-size:1.6rem;}
+
+    /* PORTFOLIO SECTION */
+    .portfolio-section{padding:100px 0 140px;background:linear-gradient(170deg,#f8f4e8 0%,#f0e8d6 100%);}
+    .portfolio-header{text-align:center;padding:0 2rem 50px;}
+    .portfolio-header h2{font-size:clamp(2.5rem,5vw,4.5rem);margin-bottom:.8rem;}
+    .portfolio-header p{color:var(--sand-dark);font-size:1.1rem;max-width:600px;margin:0 auto 2.5rem;}
+
+    /* Search bar */
+    .search-wrap{max-width:680px;margin:0 auto;position:relative;}
+    .search-wrap .s-icon{position:absolute;left:1.4rem;top:50%;transform:translateY(-50%);color:var(--sand-dark);font-size:1.1rem;pointer-events:none;z-index:2;}
+    #portfolioSearch{width:100%;padding:1.15rem 3.5rem 1.15rem 3.8rem;border:2px solid var(--sand);border-radius:50px;background:white;color:var(--charcoal);font-size:1rem;font-family:'Inter',sans-serif;outline:none;transition:all .3s;box-shadow:0 8px 30px rgba(0,0,0,.08);}
+    #portfolioSearch:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.15);}
+    #portfolioSearch::placeholder{color:#bbb;}
+    .search-clear{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--sand-dark);font-size:1rem;cursor:pointer;display:none;padding:.3rem;line-height:1;}
+    .search-info{text-align:center;font-size:.88rem;color:var(--sand-dark);font-weight:500;margin-top:.8rem;min-height:1.2rem;}
+
+    /* Filter tags */
+    .filter-row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.5rem auto 0;max-width:900px;padding:0 1rem;}
+    .ftag{padding:.4rem 1rem;border-radius:30px;border:1.5px solid var(--sand);background:white;color:var(--sand-dark);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .22s;font-family:'Inter',sans-serif;letter-spacing:.03em;}
+    .ftag:hover,.ftag.active{background:var(--sand-dark);color:white;border-color:var(--sand-dark);}
+
+    /* No results */
+    .no-results-msg{text-align:center;padding:4rem 2rem;color:var(--sand-dark);display:none;}
+    .no-results-msg i{font-size:3rem;margin-bottom:1rem;display:block;opacity:.4;}
+    .no-results-msg h3{font-size:1.8rem;margin-bottom:.5rem;}
+    .no-results-msg p{font-size:1rem;opacity:.7;}
+
+    /* Category section */
+    .cat-section{margin-bottom:70px;}
+    .cat-section.hidden{display:none;}
+    .cat-header{display:flex;align-items:flex-end;justify-content:space-between;padding:0 2.5rem 1.2rem;max-width:1700px;margin:0 auto;}
+    .cat-label-pill{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-dark);margin-bottom:.35rem;display:flex;align-items:center;gap:.4rem;}
+    .cat-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:900;color:var(--charcoal);line-height:1.1;}
+    .cat-count{font-size:.85rem;color:var(--sand-dark);font-weight:500;margin-left:.8rem;}
+    .cat-see-all{font-size:.82rem;font-weight:600;color:var(--sand-dark);text-decoration:none;border-bottom:1.5px solid var(--sand);padding-bottom:2px;transition:color .25s;white-space:nowrap;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:'Inter',sans-serif;}
+    .cat-see-all:hover{color:var(--charcoal);border-bottom-color:var(--charcoal);}
+
+    /* Rail */
+    .cat-rail{overflow-x:auto;overflow-y:visible;padding:.6rem 2.5rem 1.4rem;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;-webkit-overflow-scrolling:touch;}
+    .cat-rail::-webkit-scrollbar{height:4px;}
+    .cat-rail::-webkit-scrollbar-thumb{background:var(--sand);border-radius:10px;}
+    .cat-rail-inner{display:flex;gap:1.5rem;width:max-content;align-items:stretch;}
+
+    /* UNIFORM 3D Card - all same size */
+    .card-wrapper{
+      flex-shrink:0;
+      width:var(--card-w);
+      height:var(--card-h);
+      perspective:1000px;
+      cursor:pointer;
+    }
+    .pcard{
+      width:100%;height:100%;
+      border-radius:18px;overflow:hidden;position:relative;
+      background:#1a1a1a;
+      box-shadow:0 14px 45px rgba(0,0,0,.22);
+      transition:box-shadow .4s;
+      will-change:transform;
+      transform-style:preserve-3d;
+    }
+    .card-wrapper:hover .pcard{box-shadow:0 32px 90px rgba(0,0,0,.38);}
+    .pcard img{
+      width:100%;height:100%;object-fit:cover;display:block;
+      filter:brightness(.88) contrast(1.1) saturate(1.1);
+      transition:filter .5s,transform .6s;
+      pointer-events:none;
+    }
+    .card-wrapper:hover .pcard img{
+      filter:brightness(1.06) contrast(1.13) saturate(1.18);
+      transform:scale(1.07);
+    }
+    /* Shine layer */
+    .pcard-shine{
+      position:absolute;inset:0;border-radius:18px;pointer-events:none;
+      background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.0) 0%,transparent 70%);
+      transition:opacity .25s;z-index:3;
+    }
+    /* Overlay */
+    .pcard-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.3) 50%,transparent 100%);
+      display:flex;flex-direction:column;justify-content:flex-end;
+      padding:1.1rem 1.2rem;color:white;
+      opacity:0;transition:opacity .35s;z-index:2;
+    }
+    .card-wrapper:hover .pcard-overlay{opacity:1;}
+    .pcard-badge{
+      position:absolute;top:.75rem;left:.75rem;
+      background:rgba(212,175,55,.92);color:#1a1a1a;
+      font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+      padding:.2rem .65rem;border-radius:20px;z-index:4;
+    }
+    .pcard-hint{
+      position:absolute;top:.75rem;right:.75rem;
+      background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+      color:white;font-size:.6rem;font-weight:600;
+      padding:.18rem .55rem;border-radius:20px;z-index:4;
+      opacity:0;transition:opacity .35s;backdrop-filter:blur(6px);
+    }
+    .card-wrapper:hover .pcard-hint{opacity:1;}
+    .pcard-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:900;margin-bottom:.12rem;line-height:1.25;}
+    .pcard-loc{font-size:.72rem;opacity:.85;margin-bottom:.3rem;}
+    .pcard-tags{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.3rem;}
+    .pcard-tag{font-size:.58rem;padding:.13rem .48rem;border-radius:10px;background:rgba(255,255,255,.18);color:white;}
+
+    /* Divider */
+    .cat-divider{height:1px;background:linear-gradient(90deg,transparent,var(--sand),transparent);max-width:1400px;margin:0 auto 70px;opacity:.45;}
+
+    /* CONTACT */
+    .contact-section{background:linear-gradient(135deg,var(--charcoal),var(--sand-dark));color:white;padding:120px 2rem;text-align:center;}
+    .contact-section h2{font-size:clamp(2.5rem,5vw,4.5rem);margin-bottom:1.5rem;}
+    .contact-subtitle{font-size:1.3rem;opacity:.9;max-width:650px;margin:0 auto 4rem;}
+    .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;max-width:900px;margin:0 auto 4rem;}
+    .cinfo{padding:2rem;transition:transform .3s;}
+    .cinfo:hover{transform:translateY(-8px);}
+    .cinfo i{font-size:3rem;color:var(--sand);margin-bottom:1rem;}
+    .cinfo h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.7rem;}
+    .cform{max-width:780px;margin:0 auto;background:rgba(255,255,255,.09);padding:3.5rem;border-radius:24px;backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);text-align:left;}
+    .cform-title{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:.5rem;}
+    .cform-sub{opacity:.85;margin-bottom:2rem;}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;}
+    @media(max-width:600px){.frow{grid-template-columns:1fr;}}
+    .cform input,.cform textarea,.cform select{width:100%;padding:1.4rem 1.3rem;border:1.5px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.1);color:white;font-size:1rem;font-family:'Inter',sans-serif;outline:none;transition:all .3s;}
+    .cform select option{background:var(--charcoal);}
+    .cform input:focus,.cform textarea:focus,.cform select:focus{border-color:var(--sand);}
+    .cform input::placeholder,.cform textarea::placeholder{color:rgba(255,255,255,.55);}
+    .cform textarea{resize:vertical;min-height:130px;}
+    .submit-btn{width:100%;padding:1.6rem;font-size:1.2rem;font-weight:700;margin-top:1rem;background:linear-gradient(45deg,var(--sand),var(--gold));color:var(--charcoal);border:none;border-radius:14px;cursor:pointer;transition:all .4s;font-family:'Inter',sans-serif;}
+    .submit-btn:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 25px 70px rgba(210,180,140,.5);}
+    .submit-btn:disabled{opacity:.6;cursor:not-allowed;}
+    #fstatus{margin-top:1.2rem;padding:1.2rem 1.5rem;border-radius:12px;font-weight:600;display:none;}
+    #fstatus.ok{background:rgba(76,175,80,.2);border:1.5px solid #4CAF50;color:#b8ffbb;}
+    #fstatus.err{background:rgba(244,67,54,.18);border:1.5px solid #f44336;color:#ffb3b0;}
+
+    /* DETAIL PAGE */
+    #detailPage{background:var(--cream);padding-top:80px;}
+    .detail-hero{position:relative;height:70vh;min-height:480px;overflow:hidden;}
+    .detail-hero-img{width:100%;height:100%;object-fit:cover;filter:brightness(.72);}
+    .detail-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.2) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:4rem;}
+    .detail-back-btn{position:absolute;top:2rem;left:2rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:white;padding:.65rem 1.3rem;border-radius:50px;cursor:pointer;font-size:.9rem;font-weight:600;font-family:'Inter',sans-serif;transition:all .3s;backdrop-filter:blur(8px);display:flex;align-items:center;gap:.5rem;}
+    .detail-back-btn:hover{background:rgba(255,255,255,.26);}
+    .detail-badge{display:inline-block;background:var(--gold);color:#1a1a1a;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .9rem;border-radius:20px;margin-bottom:1rem;}
+    .detail-hero-overlay h1{font-size:clamp(2.5rem,6vw,5rem);color:white;line-height:1.1;margin-bottom:.5rem;}
+    .detail-loc{color:var(--sand-light);font-size:1.1rem;display:flex;align-items:center;gap:.4rem;}
+    .detail-body{max-width:1200px;margin:0 auto;padding:4rem 2rem 6rem;display:grid;grid-template-columns:1fr 380px;gap:4rem;}
+    @media(max-width:900px){.detail-body{grid-template-columns:1fr;}}
+    .detail-desc-section h2{font-size:2rem;margin-bottom:1.2rem;}
+    .detail-desc-section p{font-size:1.05rem;line-height:1.9;color:#555;margin-bottom:1.5rem;}
+    .detail-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+    @media(max-width:600px){.detail-features{grid-template-columns:1fr;}}
+    .feature-item{background:white;border-radius:16px;padding:1.3rem;box-shadow:0 8px 30px rgba(0,0,0,.07);display:flex;align-items:flex-start;gap:1rem;}
+    .feature-item i{font-size:1.5rem;color:var(--sand);flex-shrink:0;margin-top:.1rem;}
+    .feature-item h4{font-size:.92rem;font-weight:600;margin-bottom:.2rem;font-family:'Inter',sans-serif;}
+    .feature-item p{font-size:.8rem;color:#777;line-height:1.5;font-family:'Inter',sans-serif;}
+    .detail-card{background:white;border-radius:20px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,.1);margin-bottom:1.5rem;}
+    .detail-card h3{font-size:1.3rem;margin-bottom:1.2rem;}
+    .detail-stat-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid rgba(0,0,0,.06);}
+    .detail-stat-row:last-child{border-bottom:none;}
+    .detail-stat-label{font-size:.83rem;color:#888;font-weight:500;}
+    .detail-stat-value{font-size:.93rem;color:var(--charcoal);font-weight:700;}
+    .detail-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;}
+    .detail-tag{font-size:.75rem;padding:.3rem .8rem;border-radius:20px;background:var(--sand-light);color:var(--sand-dark);font-weight:600;}
+    .enquire-btn{width:100%;padding:1.3rem;background:linear-gradient(45deg,var(--sand-dark),var(--gold));color:white;border:none;border-radius:14px;font-size:1.1rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;margin-top:.5rem;}
+    .enquire-btn:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(139,115,85,.4);}
+    .detail-gallery{max-width:1200px;margin:0 auto;padding:0 2rem 5rem;}
+    .detail-gallery h2{font-size:1.8rem;margin-bottom:1.5rem;}
+    .gallery-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;}
+    .gallery-strip img{width:100%;height:180px;object-fit:cover;border-radius:14px;filter:brightness(.9);transition:filter .3s,transform .3s;cursor:pointer;}
+    .gallery-strip img:hover{filter:brightness(1.05);transform:scale(1.02);}
+
+    /* CURSOR */
+    .cursor{position:fixed;width:20px;height:20px;background:var(--sand);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:transform .12s;}
+    .cursor.grow{transform:scale(2.8);}
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<nav id="mainNav">
+  <div class="nav-container">
+    <div class="logo" onclick="showPage('main')">SRI LEHKA</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="mobile-menu" id="mmBtn"><i class="fas fa-bars"></i></div>
+  </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<div class="page active" id="mainPage">
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Luxury<br><strong>Redefined</strong></h1>
+      <p>Architecture that embodies timeless prestige.<br>Premium properties for India's elite.</p>
+      <button class="cta" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+        View Masterpieces &nbsp;<i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <h2>Proven Excellence</h2>
+    <div class="stats-grid">
+      <div><div class="stat-number" data-t="50">0</div><div class="stat-label">Premium Projects</div></div>
+      <div><div class="stat-number" data-t="15">0</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-number" data-t="100">0</div><div class="stat-label">Happy Clients</div></div>
+      <div><div class="stat-number" data-t="5">0</div><div class="stat-label">Awards Won</div></div>
+    </div>
+  </section>
+
+  <section class="services-section" id="services">
+    <h2>Signature Services</h2>
+    <div class="services-grid">
+      <div class="svc-card"><i class="fas fa-drafting-compass"></i><h3>Luxury Villas</h3><p>Bespoke mansion designs blending classical elegance with modern luxury. Waterfront estates, hilltop retreats, palace-inspired homes.</p></div>
+      <div class="svc-card"><i class="fas fa-building"></i><h3>Commercial</h3><p>Prestige office towers, boutique hotels, high-end retail spaces for India's growing elite business class.</p></div>
+      <div class="svc-card"><i class="fas fa-home"></i><h3>Interiors</h3><p>Opulent interior schemes with imported Italian marble, custom teak millwork, crystal chandeliers and art gallery walls.</p></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="portfolio-section" id="portfolio">
+    <div class="portfolio-header">
+      <h2>Portfolio Masterpieces</h2>
+      <p>Explore our curated collections — click any model to view full details</p>
+      <div class="search-wrap">
+        <i class="fas fa-search s-icon"></i>
+        <input type="text" id="portfolioSearch" placeholder="Search villa, coastal, palace, mountain, glass, art deco…">
+        <button class="search-clear" id="searchClear" onclick="clearSearch()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="search-info" id="searchInfo"></div>
+      <div class="filter-row" id="filterRow">
+        <button class="ftag active" data-f="">All</button>
+        <button class="ftag" data-f="villa">Villa</button>
+        <button class="ftag" data-f="coastal">Coastal</button>
+        <button class="ftag" data-f="penthouse">Penthouse</button>
+        <button class="ftag" data-f="palace">Palace</button>
+        <button class="ftag" data-f="minimalist">Minimalist</button>
+        <button class="ftag" data-f="mountain">Mountain</button>
+        <button class="ftag" data-f="farmhouse">Farmhouse</button>
+        <button class="ftag" data-f="italian">Italian</button>
+        <button class="ftag" data-f="glass">Glass</button>
+        <button class="ftag" data-f="art deco">Art Deco</button>
+        <button class="ftag" data-f="heritage">Heritage</button>
+        <button class="ftag" data-f="eco">Eco</button>
+        <button class="ftag" data-f="pool">Pool</button>
+      </div>
+    </div>
+    <div class="no-results-msg" id="noResultsMsg">
+      <i class="fas fa-search"></i>
+      <h3>No projects found</h3>
+      <p>Try a different keyword or clear the filter</p>
+    </div>
+    <div id="portfolioCategories"></div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2>Collaborate With Me</h2>
+    <p class="contact-subtitle">Fill this form and I'll personally contact you within 24 hours</p>
+    <div class="contact-grid">
+      <div class="cinfo"><i class="fas fa-phone"></i><h3>Call Directly</h3><a href="tel:+918332848436" style="color:var(--sand-light);font-size:1.5rem;font-weight:800;text-decoration:none;">8332848436</a></div>
+      <div class="cinfo"><i class="fas fa-envelope"></i><h3>Email</h3><a href="mailto:srilehka.kada@gmail.com" style="color:var(--sand-light);text-decoration:none;font-size:1.1rem;">srilehka.kada@gmail.com</a></div>
+      <div class="cinfo"><i class="fas fa-map-marker-alt"></i><h3>Studio</h3><div style="font-size:1.1rem;opacity:.9;">Kakinada, Andhra Pradesh</div></div>
+    </div>
+    <form id="contactForm" class="cform" name="contact-form" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact-form">
+      <p style="display:none"><input name="bot-field"></p>
+      <div class="cform-title">Project Collaboration Form</div>
+      <p class="cform-sub">Submit → Get called within 24 hours → Start your dream project</p>
+      <div class="frow">
+        <input type="text" name="name" placeholder="Full Name *" required>
+        <input type="tel" name="phone" placeholder="Phone Number *" required>
+      </div>
+      <div class="frow">
+        <input type="email" name="email" placeholder="Email Address *" required>
+        <input type="text" name="budget" placeholder="Budget (₹1Cr+, ₹5Cr+, ₹10Cr+)">
+      </div>
+      <div class="frow">
+        <input type="text" name="location" placeholder="Project Location *" required>
+        <select name="project_type" required>
+          <option value="">Project Type *</option>
+          <option>Luxury Villa</option><option>Commercial</option>
+          <option>Interiors</option><option>Estate/Farmhouse</option><option>Penthouse</option>
+        </select>
+      </div>
+      <textarea name="message" placeholder="Describe your dream project…" rows="5" required></textarea>
+      <button type="submit" class="submit-btn" id="submitBtn"><i class="fas fa-paper-plane"></i>&nbsp; Send My Project Request</button>
+      <div id="fstatus"></div>
+    </form>
+  </section>
+</div>
+
+<!-- DETAIL PAGE -->
+<div class="page" id="detailPage">
+  <div class="detail-hero">
+    <img id="detailHeroImg" src="" alt="" class="detail-hero-img">
+    <div class="detail-hero-overlay">
+      <button class="detail-back-btn" onclick="showPage('main')">
+        <i class="fas fa-arrow-left"></i> Back to Portfolio
+      </button>
+      <div>
+        <div class="detail-badge" id="detailBadge"></div>
+        <h1 id="detailTitle"></h1>
+        <div class="detail-loc"><i class="fas fa-map-marker-alt"></i><span id="detailLoc"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-desc-section">
+      <h2>About This Project</h2>
+      <p id="detailDesc"></p>
+      <p id="detailDesc2" style="color:#666;font-size:1rem;"></p>
+      <div class="detail-features" id="detailFeatures"></div>
+    </div>
+    <div>
+      <div class="detail-card">
+        <h3>Project Details</h3>
+        <div id="detailStats"></div>
+      </div>
+      <div class="detail-card">
+        <h3>Style Tags</h3>
+        <div class="detail-tags" id="detailTagsEl"></div>
+      </div>
+      <div class="detail-card" style="background:linear-gradient(135deg,var(--charcoal),var(--sand-dark));color:white;">
+        <h3 style="color:white;margin-bottom:.5rem;">Interested in this style?</h3>
+        <p style="font-size:.9rem;opacity:.8;margin-bottom:1.2rem;">Get a personalised design consultation for your dream project.</p>
+        <button class="enquire-btn" onclick="showPage('main');setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),200)">
+          <i class="fas fa-phone" style="margin-right:.5rem;"></i>Enquire Now
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="detail-gallery">
+    <h2>Similar Works</h2>
+    <div class="gallery-strip" id="detailGallery"></div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  {id:'italian',label:'European Prestige',title:'Italian Villa Collection',icon:'fa-archway',count:24,
+   projects:[
+    {title:'Villa Toscana',loc:'Hyderabad',desc:'Tuscan palazzo with infinity pool & private cinema',badge:'Italian Villa',photo:'photo-1600566752355-35792bedcfea',tags:['Italian','Pool','Classic','Luxury']},
+    {title:'Casa Venezia',loc:'Bengaluru',desc:'Venetian manor with grand colonnade & lagoon views',badge:'Venetian Estate',photo:'photo-1583608205776-bfd35f0d9f83',tags:['Venetian','Colonnade']},
+    {title:'Palazzo Firenze',loc:'Chennai',desc:'Florentine hillside with terraced olive gardens',badge:'Heritage',photo:'photo-1512917774080-9991f1c4c750',tags:['Heritage','Gardens','Hillside']},
+    {title:'Villa Roma',loc:'Pune',desc:'Renaissance-inspired estate with frescoed ceilings',badge:'Renaissance',photo:'photo-1613977257363-707ba9348227',tags:['Renaissance','Frescoes']},
+    {title:'Amalfi Manor',loc:'Visakhapatnam',desc:'Cascading terraces overlooking the Arabian Sea',badge:'Italian Villa',photo:'photo-1570129477492-45c003edd2be',tags:['Coastal','Terraces']},
+    {title:'Villa Capri',loc:'Hyderabad',desc:'Island-style courtyard with fountain & olive grove',badge:'Capri Style',photo:'photo-1564013799919-ab600027ffc6',tags:['Courtyard','Fountain']},
+    {title:'Siena Residence',loc:'Bengaluru',desc:'Hilltop stone manor with vineyard & wine cellar',badge:'Tuscany',photo:'photo-1523217582562-09d0def993a6',tags:['Vineyard','Stone','villa','italian']},
+   ]},
+  {id:'coastal',label:'Waterfront Living',title:'Coastal & Beach Estates',icon:'fa-water',count:31,
+   projects:[
+    {title:'Sea Crest Villa',loc:'Goa',desc:'Beachfront estate with private yacht dock & Thai spa',badge:'Coastal Estate',photo:'photo-1499793983690-e29da59ef1c2',tags:['Beach','Spa','Yacht','Pool','coastal']},
+    {title:'Azure Retreat',loc:'Kovalam',desc:'Oceanfront villa with private cove & coral reef access',badge:'Beach Villa',photo:'photo-1582268611958-ebfd161ef9cf',tags:['Ocean','Cove','coastal']},
+    {title:'Tide Manor',loc:'Pondicherry',desc:'Shoreline manor with overwater pavilion & sunset deck',badge:'Overwater',photo:'photo-1571003123894-1f0594d2b5d9',tags:['Overwater','Pavilion','coastal']},
+    {title:'Coral House',loc:'Andaman',desc:'Glass-floor infinity pool suspended above pristine reef',badge:'Glass Floor',photo:'photo-1600585154340-be6161a56a0c',tags:['Infinity','glass','pool','coastal']},
+    {title:'Pearl Villa',loc:'Vizag',desc:'Clifftop seafront with private beach access & boathouse',badge:'Clifftop',photo:'photo-1580587771525-78b9dba3b914',tags:['Cliff','Beach','coastal','villa']},
+    {title:'Marina Estate',loc:'Mumbai',desc:'Harbour-front penthouse with full marina panorama',badge:'Marina',photo:'photo-1560448204-603b3fc33ddc',tags:['Harbour','Marina','penthouse','coastal']},
+    {title:'The Reef',loc:'Lakshadweep',desc:'Lagoon-front villa with snorkelling deck & water bungalow',badge:'Lagoon',photo:'photo-1613490493576-7fde63acd811',tags:['Lagoon','Reef','coastal','villa']},
+   ]},
+  {id:'penthouse',label:'Sky High Living',title:'Penthouse & Sky Palaces',icon:'fa-city',count:18,
+   projects:[
+    {title:'Cloud Nine',loc:'Mumbai',desc:'Full-floor penthouse with 360° skyline & temperature-controlled wine cellar',badge:'Sky Penthouse',photo:'photo-1571896349842-33c89424de2d',tags:['Skyline','Wine Cellar','penthouse']},
+    {title:'Apex Suite',loc:'Hyderabad',desc:'Sky palace with rooftop helipad & private elevator lobby',badge:'Ultra Luxury',photo:'photo-1630699144867-37acec97df5a',tags:['Helipad','Private','penthouse']},
+    {title:'Zenith Duplex',loc:'Delhi',desc:'Cloud-top duplex with suspended infinity pool & gym',badge:'Suspended Pool',photo:'photo-1600607688066-890987f19a02',tags:['pool','Duplex','penthouse']},
+    {title:'The Pinnacle',loc:'Bengaluru',desc:'Tower crown with wraparound glass terrace & sky garden',badge:'Glass Terrace',photo:'photo-1614088685112-0a760b71a3c8',tags:['glass','Terrace','penthouse']},
+    {title:'Sky Palace',loc:'Noida',desc:'Three-floor sky villa with private rooftop pool & jacuzzi',badge:'Sky Villa',photo:'photo-1484154218962-a197022b5858',tags:['Rooftop','pool','penthouse']},
+    {title:'Altitude',loc:'Gurugram',desc:'Contemporary high-rise with smart-home control & sunset bar',badge:'High Rise',photo:'photo-1600607687939-ce8a6c25118c',tags:['High Rise','Smart','penthouse']},
+    {title:'Vantage Point',loc:'Chennai',desc:'Minimalist sky home with unobstructed city panorama',badge:'Panoramic',photo:'photo-1545324418-cc1a3fa10c00',tags:['minimalist','penthouse']},
+   ]},
+  {id:'palace',label:'Royal Heritage',title:'Palace & Royal Estates',icon:'fa-crown',count:15,
+   projects:[
+    {title:'Maharaja Palace',loc:'Jaipur',desc:'Rajasthani-inspired palace with durbar hall & royal suites',badge:'Palace Style',photo:'photo-1587474260584-136574528ed5',tags:['Royal','heritage','palace']},
+    {title:'Mughal Mansion',loc:'Hyderabad',desc:'Neo-Mughal manor with jharokha windows & fountain courts',badge:'Neo Mughal',photo:'photo-1524230572899-a752b3835840',tags:['Mughal','Fountain','palace']},
+    {title:'Rajput Haveli',loc:'Jodhpur',desc:'108 rooms, zenana suites & hand-crafted peacock gardens',badge:'Heritage Haveli',photo:'photo-1598928506311-c55ded91a20c',tags:['Haveli','Rajput','heritage','palace']},
+    {title:'Imperial Estate',loc:'Udaipur',desc:'Lakeside palace blending Mughal & European grandeur',badge:'Imperial',photo:'photo-1554995207-c18c203602cb',tags:['Lakeside','Imperial','palace']},
+    {title:'Regal Retreat',loc:'Mysuru',desc:'Mysore-style palace with colonnaded courtyard & water jets',badge:'Mysore Style',photo:'photo-1508193638397-1c4234db14d8',tags:['Mysore','Courtyard','heritage','palace']},
+    {title:'Maharani Villa',loc:'Delhi',desc:'Garden palace with Mughal waterways & marble pavilions',badge:'Garden Palace',photo:'photo-1589308078059-be1415eab4c3',tags:['Garden','heritage','palace']},
+    {title:'Dynasty House',loc:'Agra',desc:'Heritage revival estate with hand-carved red sandstone',badge:'Heritage Revival',photo:'photo-1519125323398-675f0ddb6308',tags:['Sandstone','heritage']},
+   ]},
+  {id:'contemporary',label:'Forward Architecture',title:'Contemporary & Minimalist',icon:'fa-cube',count:28,
+   projects:[
+    {title:'Pure Form',loc:'Pondicherry',desc:'White concrete masterpiece with seamless indoor-outdoor flow',badge:'Minimalist',photo:'photo-1558618666-fcd25c85cd64',tags:['minimalist','Concrete','White']},
+    {title:'Glass Box',loc:'Goa',desc:'All-glass cliff villa with unobstructed ocean panorama',badge:'Glass House',photo:'photo-1576941089067-2de3c901e126',tags:['glass','Ocean']},
+    {title:'Steel & Silence',loc:'Chandigarh',desc:'Steel-and-glass residence with integrated smart-home systems',badge:'Smart Home',photo:'photo-1600047509807-ba8f99d2cdde',tags:['Steel','Smart','glass']},
+    {title:'The Void',loc:'Auroville',desc:'Purity-form estate with negative-edge pool & zen stone garden',badge:'Purity Form',photo:'photo-1493809842364-78817add7ffb',tags:['pool','Stone','minimalist']},
+    {title:'Float House',loc:'Bengaluru',desc:'Cantilevered architectural marvel with floating volumes',badge:'Cantilever',photo:'photo-1613977257592-4a9a32f9141e',tags:['Cantilever','minimalist']},
+    {title:'Mono Villa',loc:'Gurugram',desc:'Monochrome palace with floor-to-ceiling glass walls',badge:'Monochrome',photo:'photo-1600607687644-c7171b42498b',tags:['glass','minimalist','villa']},
+    {title:'Precision',loc:'Delhi',desc:'Biophilic design system with living walls & interior pools',badge:'Biophilic',photo:'photo-1448630360428-65456885c650',tags:['Biophilic','Living Walls']},
+   ]},
+  {id:'mountain',label:'Highland Sanctuaries',title:'Mountain & Nature Retreats',icon:'fa-mountain',count:22,
+   projects:[
+    {title:'Himalayan Chalet',loc:'Mussoorie',desc:'Panoramic-glass wall chalet with private ski room & spa',badge:'Mountain Retreat',photo:'photo-1470770903676-69b98201ea1c',tags:['Himalaya','Ski','mountain','Panoramic']},
+    {title:'Mist Villa',loc:'Ooty',desc:'Nilgiri hilltop bungalow above the mist valley',badge:'Hill Estate',photo:'photo-1506905925346-21bda4d32df4',tags:['Hills','Forest','mountain']},
+    {title:'Stone Ridge',loc:'Shimla',desc:'Stone-and-timber mountain villa with open fireplace suites',badge:'Stone Timber',photo:'photo-1454496522488-7a8e488e8606',tags:['Stone','Timber','mountain']},
+    {title:'Cloud Forest Lodge',loc:'Munnar',desc:'Eco-lodge with treetop annexe & mountain stream views',badge:'Eco Luxury',photo:'photo-1464822759023-fed622ff2c3b',tags:['Forest','eco','mountain']},
+    {title:'Alpine Retreat',loc:'Kodaikanal',desc:'Cosy hilltop manor with valley-view infinity pool & deck',badge:'Alpine',photo:'photo-1416331108676-a22ccb276e35',tags:['Valley','pool','mountain']},
+    {title:'Pine Estate',loc:'Coorg',desc:'Timber frame estate surrounded by coffee & spice groves',badge:'Forest Estate',photo:'photo-1500382017468-9049fed747ef',tags:['Coffee','Timber','mountain']},
+    {title:'Summit House',loc:'Wayanad',desc:'Treetop villa with rope bridges & private jungle spa',badge:'Treetop',photo:'photo-1465056836041-7f43ac27dcb5',tags:['Treetop','Jungle','mountain']},
+   ]},
+  {id:'farmhouse',label:'Country Estates',title:'Farmhouse & Rural Estates',icon:'fa-seedling',count:19,
+   projects:[
+    {title:'The Orchard Estate',loc:'Coorg',desc:'10-acre organic farmhouse with stables & vegetable gardens',badge:'Farmhouse Estate',photo:'photo-1504615755583-2916b52192a3',tags:['Organic','Stables','farmhouse']},
+    {title:'Harvest Manor',loc:'Ooty',desc:'Barn-conversion luxury estate with solar & rainwater systems',badge:'Eco Farm',photo:'photo-1513584684374-8bab748fbf90',tags:['eco','Barn','farmhouse']},
+    {title:'Paddy View',loc:'Wayanad',desc:'Agri-resort manor with farm-to-table kitchen & orchards',badge:'Agri Resort',photo:'photo-1599619351208-3e6c839d6828',tags:['Orchard','Farm','farmhouse']},
+    {title:'Rustic Luxe',loc:'Munnar',desc:'Pastoral retreat with infinity pool overlooking paddy fields',badge:'Pastoral',photo:'photo-1448630360428-65456885c650',tags:['Paddy','pool','farmhouse']},
+    {title:'The Thatch',loc:'Coorg',desc:'Thatched-roof luxury cottage with stone bath & firepit',badge:'Cottage',photo:'photo-1416331108676-a22ccb276e35',tags:['Thatch','Stone','farmhouse']},
+    {title:'Sunrise Acres',loc:'Bengaluru',desc:'Weekend farm estate with equestrian track & polo grounds',badge:'Equestrian',photo:'photo-1500382017468-9049fed747ef',tags:['Equestrian','Polo','farmhouse']},
+    {title:'Grove House',loc:'Kerala',desc:'Rubber plantation estate with Malabar teak interiors',badge:'Plantation',photo:'photo-1465056836041-7f43ac27dcb5',tags:['Plantation','Teak','farmhouse']},
+   ]},
+  {id:'artdeco',label:'Glamour & Geometry',title:'Art Deco & Heritage Revival',icon:'fa-gem',count:12,
+   projects:[
+    {title:'Deco Noir',loc:'Mumbai',desc:'1930s Art Deco manor with zig-zag motifs & terrazzo floors',badge:'Art Deco',photo:'photo-1611892440504-42a792e24d32',tags:['art deco','Terrazzo']},
+    {title:'Streamline Villa',loc:'Kolkata',desc:'Streamline moderne estate with sweeping curves & chrome',badge:'Streamline',photo:'photo-1484154218962-a197022b5858',tags:['Curves','Chrome','art deco']},
+    {title:'Gold Leaf Manor',loc:'Delhi',desc:'Gold-accented Art Deco villa with geometric pool design',badge:'Gold Deco',photo:'photo-1524230572899-a752b3835840',tags:['Gold','pool','art deco']},
+    {title:'Lacquer House',loc:'Hyderabad',desc:'Deco penthouse with marquetry panels & lacquer interiors',badge:'Heritage Deco',photo:'photo-1589308078059-be1415eab4c3',tags:['Marquetry','Lacquer','art deco','heritage']},
+    {title:'The Chevron',loc:'Pune',desc:'Geometric heritage villa with sunburst gate & zig-zag roof',badge:'Geometric',photo:'photo-1519125323398-675f0ddb6308',tags:['Chevron','art deco','heritage']},
+    {title:'Imperial Deco',loc:'Chennai',desc:'Colonial-meets-deco estate with terraced ballroom',badge:'Colonial Deco',photo:'photo-1508193638397-1c4234db14d8',tags:['Colonial','art deco','heritage']},
+    {title:'Bronze Age',loc:'Bengaluru',desc:'Bronze-tone deco villa with fan-vault ceilings & mosaic floors',badge:'Bronze Deco',photo:'photo-1554995207-c18c203602cb',tags:['Bronze','Mosaic','art deco']},
+   ]},
+];
+
+const FEATURES = [
+  {icon:'fa-swimming-pool',h:'Infinity Pool',p:'Negative-edge pool with spa jets & LED lighting'},
+  {icon:'fa-spa',h:'Private Spa',p:'In-house spa with sauna, steam room & therapy suites'},
+  {icon:'fa-car',h:'Grand Garage',p:'5-car private garage with EV charging & hydraulic lift'},
+  {icon:'fa-utensils',h:"Chef's Kitchen",p:'Commercial-grade kitchen with butler pantry & wine room'},
+  {icon:'fa-film',h:'Home Cinema',p:'Dolby Atmos private screening room with plush seating'},
+  {icon:'fa-dumbbell',h:'Fitness Suite',p:'Professional gym with personal trainer studio & sauna'},
+  {icon:'fa-tree',h:'Landscaped Gardens',p:'Award-winning landscape with water features & lighting'},
+  {icon:'fa-wifi',h:'Smart Home',p:'Full KNX/Crestron automation — voice, app & scene control'},
+];
+
+/* BUILD PORTFOLIO */
+const container = document.getElementById('portfolioCategories');
+CATEGORIES.forEach((cat, idx) => {
+  const sec = document.createElement('div');
+  sec.className = 'cat-section';
+  sec.id = 'cat-' + cat.id;
+  sec.innerHTML = `
+    <div class="cat-header">
+      <div>
+        <div class="cat-label-pill"><i class="fas ${cat.icon}"></i>${cat.label}</div>
+        <div style="display:flex;align-items:baseline;gap:.8rem;">
+          <h3 class="cat-title">${cat.title}</h3>
+          <span class="cat-count">${cat.count} models</span>
+        </div>
+      </div>
+      <button class="cat-see-all" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Enquire <i class="fas fa-arrow-right" style="font-size:.68rem;margin-left:.25rem;"></i>
+      </button>
+    </div>
+    <div class="cat-rail"><div class="cat-rail-inner" id="rail-${cat.id}"></div></div>
+    ${idx < CATEGORIES.length-1 ? '<div class="cat-divider" style="margin-top:2rem;"></div>' : ''}
+  `;
+  container.appendChild(sec);
+
+  const rail = sec.querySelector('#rail-' + cat.id);
+  cat.projects.forEach(p => {
+    const tagStr = p.tags.join(' ').toLowerCase();
+    const searchable = (p.title+' '+p.desc+' '+p.loc+' '+p.badge+' '+tagStr+' '+cat.title+' '+cat.label).toLowerCase();
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'card-wrapper';
+    wrapper.dataset.search = searchable;
+    wrapper.innerHTML = `
+      <div class="pcard">
+        <span class="pcard-badge">${p.badge}</span>
+        <span class="pcard-hint"><i class="fas fa-expand-alt" style="font-size:.55rem;margin-right:.25rem;"></i>View Details</span>
+        <img src="https://images.unsplash.com/${p.photo}?auto=format&fit=crop&w=700&q=80" alt="${p.title}" loading="lazy">
+        <div class="pcard-shine"></div>
+        <div class="pcard-overlay">
+          <div class="pcard-title">${p.title}</div>
+          <div class="pcard-loc"><i class="fas fa-map-marker-alt" style="font-size:.6rem;margin-right:.25rem;"></i>${p.loc}</div>
+          <div class="pcard-tags">${p.tags.slice(0,3).map(t=>'<span class="pcard-tag">'+t+'</span>').join('')}</div>
+        </div>
+      </div>`;
+
+    const card = wrapper.querySelector('.pcard');
+    const shine = wrapper.querySelector('.pcard-shine');
+
+    /* 3D tilt on mousemove */
+    wrapper.addEventListener('mousemove', e => {
+      const r = wrapper.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const cx = r.width / 2, cy = r.height / 2;
+      const rY =  ((x - cx) / cx) * 15;
+      const rX = -((y - cy) / cy) * 10;
+      card.style.transform = `perspective(900px) rotateX(${rX}deg) rotateY(${rY}deg) scale3d(1.05,1.05,1.05)`;
+      shine.style.background = `radial-gradient(circle at ${((x/r.width)*100).toFixed(1)}% ${((y/r.height)*100).toFixed(1)}%, rgba(255,255,255,.3) 0%, transparent 65%)`;
+    });
+    wrapper.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      shine.style.background = '';
+    });
+
+    wrapper.addEventListener('click', () => openDetail(p, cat));
+    rail.appendChild(wrapper);
+  });
+});
+
+/* DETAIL PAGE */
+function openDetail(p, cat) {
+  document.getElementById('detailHeroImg').src = `https://images.unsplash.com/${p.photo}?auto=format&fit=crop&w=1600&q=85`;
+  document.getElementById('detailBadge').textContent = p.badge;
+  document.getElementById('detailTitle').textContent = p.title;
+  document.getElementById('detailLoc').textContent = p.loc;
+  document.getElementById('detailDesc').textContent = p.desc + '. This exclusive property represents the pinnacle of Sri Lehka Architects\' craft — a seamless fusion of bespoke design, premium materials, and meticulous attention to every detail.';
+  document.getElementById('detailDesc2').textContent = `Part of our ${cat.label} series, this model located in ${p.loc} exemplifies the "${cat.title}" philosophy — where every space is engineered for aspirational living.`;
+
+  const feats = [...FEATURES].sort(()=>Math.random()-.5).slice(0,4);
+  document.getElementById('detailFeatures').innerHTML = feats.map(f =>
+    `<div class="feature-item"><i class="fas ${f.icon}"></i><div><h4>${f.h}</h4><p>${f.p}</p></div></div>`
+  ).join('');
+
+  document.getElementById('detailStats').innerHTML = `
+    <div class="detail-stat-row"><span class="detail-stat-label">Category</span><span class="detail-stat-value">${cat.label}</span></div>
+    <div class="detail-stat-row"><span class="detail-stat-label">Location</span><span class="detail-stat-value">${p.loc}</span></div>
+    <div class="detail-stat-row"><span class="detail-stat-label">Style</span><span class="detail-stat-value">${p.badge}</span></div>
+    <div class="detail-stat-row"><span class="detail-stat-label">Starting from</span><span class="detail-stat-value">₹ On Request</span></div>
+    <div class="detail-stat-row"><span class="detail-stat-label">Timeline</span><span class="detail-stat-value">18 – 36 Months</span></div>
+  `;
+  document.getElementById('detailTagsEl').innerHTML = p.tags.map(t=>`<span class="detail-tag">${t}</span>`).join('');
+
+  const others = cat.projects.filter(x => x.photo !== p.photo).sort(()=>Math.random()-.5).slice(0,4);
+  document.getElementById('detailGallery').innerHTML = others.map(g =>
+    `<img src="https://images.unsplash.com/${g.photo}?auto=format&fit=crop&w=500&q=80" alt="${g.title}" loading="lazy">`
+  ).join('');
+
+  showPage('detail');
+}
+
+/* PAGE SWITCH */
+function showPage(name) {
+  document.getElementById('mainPage').classList.toggle('active', name === 'main');
+  document.getElementById('detailPage').classList.toggle('active', name === 'detail');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* SEARCH */
+let activeFilter = '';
+const searchInput = document.getElementById('portfolioSearch');
+const searchClear = document.getElementById('searchClear');
+
+function applySearch() {
+  const q = searchInput.value.trim().toLowerCase();
+  const f = activeFilter;
+  searchClear.style.display = q ? 'block' : 'none';
+  let total = 0, cats = 0;
+  document.querySelectorAll('.cat-section').forEach(sec => {
+    let vis = 0;
+    sec.querySelectorAll('.card-wrapper').forEach(w => {
+      const hay = w.dataset.search;
+      const ok = (!q || hay.includes(q)) && (!f || hay.includes(f));
+      w.style.display = ok ? '' : 'none';
+      if(ok) vis++;
+    });
+    sec.classList.toggle('hidden', vis === 0);
+    if(vis > 0){ total += vis; cats++; }
+  });
+  document.getElementById('noResultsMsg').style.display = total === 0 ? 'block' : 'none';
+  document.getElementById('searchInfo').textContent = (q||f) && total > 0
+    ? `${total} models across ${cats} categories` : '';
+}
+
+function clearSearch() {
+  searchInput.value = '';
+  document.querySelectorAll('.ftag').forEach(t=>t.classList.remove('active'));
+  document.querySelector('.ftag[data-f=""]').classList.add('active');
+  activeFilter = '';
+  applySearch();
+}
+
+searchInput.addEventListener('input', () => {
+  document.querySelectorAll('.ftag').forEach(t=>t.classList.remove('active'));
+  document.querySelector('.ftag[data-f=""]').classList.add('active');
+  activeFilter = '';
+  applySearch();
+});
+
+document.getElementById('filterRow').addEventListener('click', e => {
+  const btn = e.target.closest('.ftag');
+  if(!btn) return;
+  document.querySelectorAll('.ftag').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = btn.dataset.f;
+  searchInput.value = '';
+  applySearch();
+});
+
+/* STATS */
+const statObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.t;
+    let cur = 0;
+    const step = target / 50;
+    const t = setInterval(() => {
+      cur += step;
+      if(cur >= target){ el.textContent = target; clearInterval(t); }
+      else el.textContent = Math.floor(cur);
+    }, 50);
+    statObs.unobserve(el);
+  });
+});
+document.querySelectorAll('.stat-number').forEach(s => statObs.observe(s));
+
+/* NAV */
+document.getElementById('mmBtn').addEventListener('click', () =>
+  document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('navLinks').classList.remove('open');
+  showPage('main');
+  const hash = a.getAttribute('href');
+  setTimeout(() => { const el = document.querySelector(hash); if(el) el.scrollIntoView({behavior:'smooth'}); }, 80);
+}));
+
+/* CURSOR */
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = (e.clientX-10)+'px';
+  cursor.style.top  = (e.clientY-10)+'px';
+});
+document.addEventListener('mouseover', e => {
+  cursor.classList.toggle('grow', !!e.target.closest('a,button,.card-wrapper,.svc-card'));
+});
+
+/* CONTACT FORM */
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const status = document.getElementById('fstatus');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>&nbsp; Sending…';
+  status.style.display = 'none';
+  try {
+    const res = await fetch('/', {
+      method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: new URLSearchParams(new FormData(this)).toString()
+    });
+    if(res.ok) {
+      btn.innerHTML = '<i class="fas fa-check-circle"></i>&nbsp; Message Sent!';
+      btn.style.background = 'linear-gradient(45deg,#4CAF50,#45a049)';
+      status.className = 'ok'; status.style.display = 'block';
+      status.innerHTML = "✅ Thank you! I'll personally call you within <strong>24 hours</strong>.";
+      this.reset();
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i>&nbsp; Send My Project Request';
+        btn.style.background = ''; status.style.display = 'none';
+      }, 6000);
+    } else throw new Error();
+  } catch {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i>&nbsp; Send My Project Request';
+    status.className = 'err'; status.style.display = 'block';
+    status.innerHTML = '⚠️ Failed. Please call: <a href="tel:+918332848436" style="color:var(--sand-light);font-weight:700;">8332848436</a>';
+  }
+});
+</script>
+</body>
+</html>
